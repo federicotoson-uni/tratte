@@ -56,11 +56,24 @@ the **Stellar battery** (rail, +12.8 t·km), the mission's heaviest items.
 
 ## Robustness / assumptions
 
-The backbone (omission, 35×) needs only mass, distance and mode. The magnitude of
-the amplification depends on: container volume (5.9 m³, derived from the stowed
-envelope × 2.7 packing — to be replaced by the team's container spec),
-conditioning power (5 kW), and outbound mode (air baseline; sea = lever). None of
-these change the sign or the qualitative conclusion.
+The backbone (omission, 35×) needs only mass, distance and mode. The two
+team-pending unknowns — container volume (a) and outbound mode (b) — were swept
+rather than guessed (`run_sensitivity.py`); they are also the mission's eco-design
+levers, so their range *is* the design space:
+
+| container | air (% manuf) | sea (% manuf) |
+|---|---|---|
+| 2 m³ | 31 % | 16 % |
+| 6 m³ (baseline) | 87 % | 20 % |
+| 12 m³ | 172 % | 26 % |
+
+Envelope across container (2–12 m³), mode (air/sea) and conditioning (0–10 kW):
+**floor 2.8 % of manufacturing** (8× the PDR figure, at the sea / small / unconditioned
+corner) **to ceiling 174 %**. Conditioning is negligible for air (fast) and the swing
+variable for sea (7 → 34 % over 0–10 kW). Across the entire space the transport
+footprint is never close to the 0.4 % the PDR reports, and under any air scenario it
+is ≥ 31 % of manufacturing. The sign and the qualitative conclusion are
+assumption-independent; only the magnitude moves.
 
 ## Implications
 
