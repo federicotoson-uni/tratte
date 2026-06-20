@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+polpo_transport.csv
+
+# team / large input data — not redistributed (see README "Status")
+CARTELLA JACOPO/
+*.xlsx
