@@ -61,6 +61,22 @@ T.scalarize(option, {"cost":0.1, "time":0.1, "co2":0.8}, ref)   # "green" pick
 T.pareto([air_option, sea_option])                              # non-dominated set
 ```
 
+## Command line
+
+```bash
+python3 -m tratte chargeable --mass 152 --volume 5.9 --mode air
+#   chargeable 985.3 kg  (6.5x mass, volume-limited)
+
+python3 -m tratte route road:50 air:9903 road:300 --mass 152 --volume 5.9 --cond 5
+#   route  CO2 naive 1209.9 | model 8203.6 kg | charge 1965 kg | 6.8 d | EUR 24476
+
+python3 -m tratte compare --mass 152 --volume 5.9 --cond 5 \
+    --route air=road:50,air:9903,road:300 \
+    --route sea=road:250,sea:13000,road:300 \
+    --weights co2:0.8,cost:0.1,time:0.1
+#   Pareto-optimal: ['air', 'sea']   pick under co2-weighted: sea
+```
+
 ## Methodology & assumptions
 
 - Emission intensities follow ISO 14083 / GLEC (the POLPO example uses the team's

@@ -52,6 +52,12 @@ def test_scalarize_weighting():
     approx(green, 0.2)
 
 
+def test_cli_parse_legs():
+    modes, kms = T._parse_legs(["road:50", "air:9903"])
+    assert modes == ["road", "air"]
+    approx(kms[1], 9903.0)
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

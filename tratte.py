@@ -107,3 +107,81 @@ def parse_volume_m3(s):
             return a * a * b * 1e-9, "cyl-bbox"   # D x D x H bounding box
         return a * b * 20.0 * 1e-9, "2D+thk20mm"  # plate, assumed 20 mm thick
     return None, "unparsed"
+
+
+# ---- command-line interface -------------------------------------------------
+def _parse_legs(tokens):
+    """['road:50','air:9903'] -> (['road','air'], [50.0, 9903.0])."""
+    modes, kms = [], []
+    for t in tokens:
+        mode, _, km = t.partition(":")
+        if mode not in EF:
+            raise SystemExit(f"tratte: unknown mode '{mode}' (use {', '.join(EF)})")
+        modes.append(mode)
+        kms.append(float(km))
+    return modes, kms
+
+
+def _print_route(name, agg):
+    print(f"  {name:6} CO2 naive {agg['co2_naive']:8.1f} | model {agg['co2_model']:9.1f} kg"
+          f" | charge {agg['charge_kg']:7.0f} kg | {agg['time_h']/24:5.1f} d | EUR {agg['cost']:8.0f}")
+
+
+def _main(argv=None):
+    import argparse
+    p = argparse.ArgumentParser(
+        prog="tratte",
+        description="Multimodal transport-impact for space-system LCA "
+                    "(chargeable weight + clean-room conditioning).")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("chargeable", help="chargeable weight = max(mass, V/delta)")
+    c.add_argument("--mass", type=float, required=True, help="kg")
+    c.add_argument("--volume", type=float, required=True, help="m3 (bounding box)")
+    c.add_argument("--mode", required=True, choices=list(EF))
+
+    r = sub.add_parser("route", help="impact of one multimodal route")
+    r.add_argument("legs", nargs="+", metavar="mode:km", help="e.g. road:50 air:9903 road:300")
+    r.add_argument("--mass", type=float, required=True)
+    r.add_argument("--volume", type=float, default=0.0, help="m3 (default 0 = mass only)")
+    r.add_argument("--cond", type=float, default=0.0, help="clean-room conditioning kW")
+
+    k = sub.add_parser("compare", help="Pareto front + scalarised pick over route options")
+    k.add_argument("--route", action="append", required=True, metavar="name=mode:km,...",
+                   help="repeatable, e.g. --route air=road:50,air:9903,road:300")
+    k.add_argument("--mass", type=float, required=True)
+    k.add_argument("--volume", type=float, default=0.0)
+    k.add_argument("--cond", type=float, default=0.0)
+    k.add_argument("--weights", default="cost:0.34,time:0.33,co2:0.33",
+                   help="e.g. co2:0.8,cost:0.1,time:0.1")
+
+    a = p.parse_args(argv)
+
+    if a.cmd == "chargeable":
+        w = chargeable_kg(a.mass, a.volume, a.mode)
+        kind = "volume-limited" if w > a.mass else "mass-limited"
+        print(f"chargeable {w:.1f} kg  ({w/a.mass:.1f}x mass, {kind})")
+
+    elif a.cmd == "route":
+        modes, kms = _parse_legs(a.legs)
+        _print_route("route", route(a.mass, a.volume or None, modes, kms, cond_kW=a.cond))
+
+    elif a.cmd == "compare":
+        opts = []
+        for spec in a.route:
+            name, _, legspec = spec.partition("=")
+            modes, kms = _parse_legs(legspec.split(","))
+            agg = route(a.mass, a.volume or None, modes, kms, cond_kW=a.cond)
+            opts.append({"name": name, "cost": agg["cost"], "time": agg["time_h"],
+                         "co2": agg["co2_model"], "_agg": agg})
+        for o in opts:
+            _print_route(o["name"], o["_agg"])
+        weights = {p.split(":")[0]: float(p.split(":")[1]) for p in a.weights.split(",")}
+        ref = {x: max(o[x] for o in opts) for x in ("cost", "time", "co2")}
+        best = min(opts, key=lambda o: scalarize(o, weights, ref))
+        print(f"  Pareto-optimal: {[o['name'] for o in pareto(opts)]}")
+        print(f"  pick under {weights}: {best['name']}")
+
+
+if __name__ == "__main__":
+    _main()
