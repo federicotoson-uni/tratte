@@ -8,13 +8,7 @@ tags:
   - ISO 14083
 authors:
   - name: Jacopo Coccimiglio
-    orcid: 0000-0000-0000-0000   # TODO student ORCID
-    affiliation: 1
-  - name: Alice Maddalon
-    orcid: 0000-0000-0000-0000   # TODO student ORCID
-    affiliation: 1
-  - name: Lorenzo Paolo Franchini
-    orcid: 0000-0000-0000-0000   # TODO student ORCID
+    orcid: 0000-0000-0000-0000   # TODO ORCID
     affiliation: 1
   - name: Federico Toson
     orcid: 0000-0002-6978-3619
@@ -84,14 +78,15 @@ assumption-independent. The full result is documented in `FINDING.md`.
 
 # Author contributions
 
-J. Coccimiglio originated the concept of a space-specific transport-impact tool,
-with A. Maddalon and L. P. Franchini contributing to its conceptualisation.
-F. Toson designed and implemented the engine, carried out the POLPO analysis and
-led the writing. All authors reviewed and approved the manuscript.
+J. Coccimiglio conceived TRATTE and contributed to its software; F. Toson designed
+and implemented the engine, carried out the POLPO analysis and led the writing.
+Both authors reviewed and approved the manuscript.
 
 # Acknowledgements
 
-The POLPO supply-chain data is used with the consent of the POLPO / Space Systems
-Laboratory team. Funding acknowledgements pending.
+The authors thank Alice Maddalon and Lorenzo Paolo Franchini for their
+contribution to the conception of the tool, and the POLPO / Space Systems
+Laboratory team for providing and consenting to the use of the supply-chain data.
+Funding acknowledgements pending.
 
 # References
