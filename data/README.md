@@ -23,3 +23,17 @@ Supplier identities and datasheet links are intentionally omitted; routes are
 given as per-leg distances and modes only. The file is regenerated from the team
 workbook with `openpyxl` — the single place that optional dependency is used; the
 engine and the example themselves require only the Python standard library.
+
+## POLPO mission team (data credits)
+
+The component, mass and routing data derive from the Preliminary Design Review of
+POLPO (Precise Orbital and Lunar surface Positioning cOnstellation), a student
+mission of the Space Systems Laboratory, University of Padova. Mission team:
+
+Omar Hakim Ebenaimine · Jacopo Coccimiglio · Alberto Barolo · Alice Maddalon ·
+Enrico Panizzon · Filippo Tollio · Gesuen Cosmin Manole · Giacomo Porcarelli ·
+Lorenzo Paolo Franchini · Luca Dallago · Luca Trevisan · Luigi Matteo Figatti ·
+Marco Peviani · Mattia Zampieri · Nicholas Silvestrin.
+
+Supervisors: Federico Toson, Carlo Bettanini. The data is reused with the team's
+consent.

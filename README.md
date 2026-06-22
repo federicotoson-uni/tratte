@@ -97,6 +97,13 @@ Research software with a reproducible worked example. The POLPO component data i
 (supplier identities omitted — see `data/README.md`). A companion software paper
 (`paper.md`) and a Zenodo archive accompany the release.
 
+## Acknowledgements
+
+The bundled example uses data from the **POLPO** student mission (Space Systems
+Laboratory, University of Padova), reused with the team's consent. See
+[`data/README.md`](data/README.md#polpo-mission-team-data-credits) for the full
+mission team and data provenance.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
