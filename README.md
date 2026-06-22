@@ -1,6 +1,7 @@
 # TRATTE
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20794737.svg)](https://doi.org/10.5281/zenodo.20794737)
+[![tests](https://github.com/federicotoson-uni/tratte/actions/workflows/tests.yml/badge.svg)](https://github.com/federicotoson-uni/tratte/actions/workflows/tests.yml)
 
 **Transport Routing Assessment of Time, Tariff & Emissions** — multimodal
 transport-impact estimation for space-system LCA.
@@ -107,6 +108,11 @@ The bundled example uses data from the **POLPO** student mission (Space Systems
 Laboratory, University of Padova), reused with the team's consent. See
 [`data/README.md`](data/README.md#polpo-mission-team-data-credits) for the full
 mission team and data provenance.
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
