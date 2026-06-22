@@ -7,12 +7,12 @@ abstract: >-
   clean-room conditioning, with a multi-objective cost function for mode choice.
 type: software
 authors:
-  - family-names: Coccimiglio
-    given-names: Jacopo
-    affiliation: "University of Padova"
   - family-names: Toson
     given-names: Federico
     orcid: "https://orcid.org/0000-0002-6978-3619"
+    affiliation: "University of Padova"
+  - family-names: Coccimiglio
+    given-names: Jacopo
     affiliation: "University of Padova"
 # NOTE: Maddalon and Franchini are credited in the paper acknowledgements for
 # contributing to the tool's conception.
