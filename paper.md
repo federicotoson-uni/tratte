@@ -7,11 +7,21 @@ tags:
   - freight transport emissions
   - ISO 14083
 authors:
-  - name: "TODO — author list pending (Federico to provide)"
-    orcid: 0000-0000-0000-0000
+  - name: Jacopo Coccimiglio
+    orcid: 0000-0000-0000-0000   # TODO student ORCID
     affiliation: 1
+  - name: Alice Maddalon
+    orcid: 0000-0000-0000-0000   # TODO student ORCID
+    affiliation: 1
+  - name: Lorenzo Paolo Franchini
+    orcid: 0000-0000-0000-0000   # TODO student ORCID
+    affiliation: 1
+  - name: Federico Toson
+    orcid: 0000-0002-6978-3619
+    affiliation: 1
+    corresponding: true
 affiliations:
-  - name: "TODO — affiliation pending"
+  - name: University of Padua, Padua, Italy
     index: 1
 date: 22 June 2026
 bibliography: paper.bib
@@ -72,9 +82,16 @@ factor-of-four eco-design lever. A robustness sweep over the unconstrained
 assumptions (container volume, mode, conditioning) shows the sign and ranking are
 assumption-independent. The full result is documented in `FINDING.md`.
 
+# Author contributions
+
+J. Coccimiglio originated the concept of a space-specific transport-impact tool,
+with A. Maddalon and L. P. Franchini contributing to its conceptualisation.
+F. Toson designed and implemented the engine, carried out the POLPO analysis and
+led the writing. All authors reviewed and approved the manuscript.
+
 # Acknowledgements
 
 The POLPO supply-chain data is used with the consent of the POLPO / Space Systems
-Laboratory team. Author and funding acknowledgements pending.
+Laboratory team. Funding acknowledgements pending.
 
 # References

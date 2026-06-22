@@ -7,10 +7,17 @@ abstract: >-
   clean-room conditioning, with a multi-objective cost function for mode choice.
 type: software
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-# NOTE: full author list pending (Federico to provide). Software copyright holders
-# are Federico Toson and Jacopo Coccimiglio (see LICENSE).
+  - family-names: Coccimiglio
+    given-names: Jacopo
+  - family-names: Maddalon
+    given-names: Alice
+  - family-names: Franchini
+    given-names: Lorenzo Paolo
+  - family-names: Toson
+    given-names: Federico
+    orcid: "https://orcid.org/0000-0002-6978-3619"
+# NOTE: software copyright holders are Federico Toson and Jacopo Coccimiglio
+# (see LICENSE); Maddalon and Franchini are credited for conceptualisation.
 version: "0.1.0"
 date-released: "2026-06-22"
 license: MIT
