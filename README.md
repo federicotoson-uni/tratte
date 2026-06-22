@@ -1,5 +1,7 @@
 # TRATTE
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20794737.svg)](https://doi.org/10.5281/zenodo.20794737)
+
 **Multimodal transport-impact estimation for space-system LCA.**
 
 TRATTE (from the Italian *tratte*, "transport legs") turns a
@@ -110,5 +112,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Citation
 
-Software paper in preparation (target: JOSS / SoftwareX); a Zenodo DOI will be
-minted at release. See [FINDING.md](FINDING.md) for the scientific result.
+Archived on Zenodo — cite the concept DOI
+[10.5281/zenodo.20794737](https://doi.org/10.5281/zenodo.20794737) (always
+resolves to the latest version). A companion software paper is in preparation
+(target: JOSS / SoftwareX). See [FINDING.md](FINDING.md) for the scientific result.

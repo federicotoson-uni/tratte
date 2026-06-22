@@ -16,10 +16,11 @@ authors:
     affiliation: "University of Padova"
 # NOTE: Maddalon and Franchini are credited in the paper acknowledgements for
 # contributing to the tool's conception.
-version: "0.1.0"
+version: "1.0.0"
 date-released: "2026-06-22"
+doi: "10.5281/zenodo.20794737"
 license: MIT
-repository-code: "https://github.com/TODO/tratte"
+repository-code: "https://github.com/federicotoson-uni/tratte"
 keywords:
   - life cycle assessment
   - space systems
