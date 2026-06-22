@@ -2,12 +2,14 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20794737.svg)](https://doi.org/10.5281/zenodo.20794737)
 
-**Multimodal transport-impact estimation for space-system LCA.**
+**Transport Routing Assessment of Time, Tariff & Emissions** — multimodal
+transport-impact estimation for space-system LCA.
 
-TRATTE (from the Italian *tratte*, "transport legs") turns a
-*supplier → integration → launch-site* logistics chain into the three numbers an
-environmental assessment needs — CO₂, time and cost — across road, rail, sea and
-air, and exposes them as a single optimisable cost function.
+TRATTE turns a *supplier → integration → launch-site* logistics chain into the
+three numbers an environmental assessment needs — CO₂, time and cost, i.e. the
+acronym's **T**ime, **T**ariff and **E**missions — across road, rail, sea and air,
+and exposes them as a single optimisable cost function. The name also reads as the
+Italian *tratte*, "transport legs".
 
 It is **not** a re-implementation of a generic freight calculator: EcoTransIT
 World, the GLEC Framework / ISO 14083 and the Climatiq API already do that well.

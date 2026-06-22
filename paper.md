@@ -22,8 +22,9 @@ bibliography: paper.bib
 
 # Summary
 
-`TRATTE` estimates the environmental, temporal and economic impact of the
-transport phase of a space mission's life-cycle assessment (LCA). Given a
+`TRATTE` (Transport Routing Assessment of Time, Tariff and Emissions) estimates
+the environmental, temporal and economic impact of the transport phase of a space
+mission's life-cycle assessment (LCA). Given a
 supplier-to-integration-to-launch-site logistics chain across road, rail, sea and
 air, it returns CO2, transit time and cost, and exposes them as a single
 optimisable cost function — a weighted scalarisation and a Pareto front over modal
