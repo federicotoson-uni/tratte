@@ -8,14 +8,13 @@ tags:
   - ISO 14083
 authors:
   - name: Jacopo Coccimiglio
-    orcid: 0000-0000-0000-0000   # TODO ORCID
     affiliation: 1
   - name: Federico Toson
     orcid: 0000-0002-6978-3619
     affiliation: 1
     corresponding: true
 affiliations:
-  - name: University of Padua, Padua, Italy
+  - name: University of Padova, Italy
     index: 1
 date: 22 June 2026
 bibliography: paper.bib
@@ -88,5 +87,11 @@ The authors thank Alice Maddalon and Lorenzo Paolo Franchini for their
 contribution to the conception of the tool, and the POLPO / Space Systems
 Laboratory team for providing and consenting to the use of the supply-chain data.
 Funding acknowledgements pending.
+
+# Declaration of generative AI use
+
+During the preparation of this work the authors used a generative AI assistant to
+support code development and drafting. The authors reviewed and edited all content
+and take full responsibility for it.
 
 # References

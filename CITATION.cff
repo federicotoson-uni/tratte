@@ -9,9 +9,11 @@ type: software
 authors:
   - family-names: Coccimiglio
     given-names: Jacopo
+    affiliation: "University of Padova"
   - family-names: Toson
     given-names: Federico
     orcid: "https://orcid.org/0000-0002-6978-3619"
+    affiliation: "University of Padova"
 # NOTE: Maddalon and Franchini are credited in the paper acknowledgements for
 # contributing to the tool's conception.
 version: "0.1.0"
