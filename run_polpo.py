@@ -8,10 +8,9 @@ Compares against the PDR transport figure (34.2 kgCO2e, naive t-km) and the
 manufacturing+assembly footprint (9518 kgCO2e/sat).
 """
 import math, csv, os
-import openpyxl
 import tratte as T
 
-LISTA = "/Users/federico/Downloads/ListaComponenti.xlsx"
+DATA = os.path.join(os.path.dirname(__file__), "data", "polpo_components.csv")
 PDR_TRANSPORT = 34.2     # kgCO2e/sat, their naive inbound figure
 PDR_MANUF = 9518.2       # kgCO2e/sat, materials+assembly+(their transport)
 
@@ -23,29 +22,27 @@ def haversine(a, b):
     h = math.sin(dp/2)**2 + math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2
     return 2 * R * math.asin(math.sqrt(h))
 
-# ---------- INBOUND: parse ListaComponenti and run each component ------------
-wb = openpyxl.load_workbook(LISTA, read_only=True, data_only=True)
-ws = wb.active
-rows = list(ws.iter_rows(values_only=True))[1:]   # skip header
-
+# ---------- INBOUND: parse the POLPO component table and run each item -------
 inbound = []
-for r in rows:
-    sub, name, src, qty, mass, dims, power, transport, itin = (list(r) + [None]*9)[:9]
-    if not name or not transport or not itin:
-        continue
-    m = T.parse_mass_kg(mass)
-    if m is None:
-        continue
-    q = int(str(qty).split()[0]) if qty and str(qty)[0].isdigit() else 1
-    vol, vflag = T.parse_volume_m3(dims)
-    modes = [T.IT_MODE[x.strip()] for x in str(transport).split("+") if x.strip() in T.IT_MODE]
-    kms = [float(x) for x in str(itin).replace(" ", "").split("+") if x]
-    if len(modes) != len(kms) or not modes:
-        continue
-    tot_m, tot_v = m*q, (vol*q if vol else None)
-    agg = T.route(tot_m, tot_v, modes, kms)
-    inbound.append(dict(name=str(name).strip(), sub=sub, qty=q, mass_kg=tot_m,
-                        vol_m3=tot_v, vflag=vflag, **agg))
+with open(DATA, newline="") as f:
+    for row in csv.DictReader(f):
+        name = row["component"].strip()
+        transport, itin = row["transport"].strip(), row["itinerary"].strip()
+        if not name or not transport or not itin:
+            continue
+        m = T.parse_mass_kg(row["mass"])
+        if m is None:
+            continue
+        q = int(row["quantity"].split()[0]) if row["quantity"][:1].isdigit() else 1
+        vol, vflag = T.parse_volume_m3(row["dimensions"])
+        modes = [T.IT_MODE[x.strip()] for x in transport.split("+") if x.strip() in T.IT_MODE]
+        kms = [float(x) for x in itin.replace(" ", "").split("+") if x]
+        if len(modes) != len(kms) or not modes:
+            continue
+        tot_m, tot_v = m * q, (vol * q if vol else None)
+        agg = T.route(tot_m, tot_v, modes, kms)
+        inbound.append(dict(name=name, sub=row["subsystem"], qty=q, mass_kg=tot_m,
+                            vol_m3=tot_v, vflag=vflag, **agg))
 
 in_naive = sum(c["co2_naive"] for c in inbound)
 in_model = sum(c["co2_model"] for c in inbound)

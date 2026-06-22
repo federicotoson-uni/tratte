@@ -1,1 +1,5 @@
-openpyxl>=3.0
+# TRATTE runtime: Python 3.8+ standard library only -- no third-party dependencies.
+#
+# openpyxl is needed ONLY to regenerate data/polpo_components.csv from the source
+# team workbook (see data/README.md); it is not required to run the engine, the
+# CLI, the tests, or the POLPO example.

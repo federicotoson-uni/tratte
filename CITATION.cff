@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use TRATTE, please cite it as below."
+title: "TRATTE: a multimodal transport-impact engine for space-system LCA"
+abstract: >-
+  TRATTE estimates the CO2, time and cost of the transport phase of a space
+  mission's life-cycle assessment, using chargeable weight (volume-limiting) and
+  clean-room conditioning, with a multi-objective cost function for mode choice.
+type: software
+authors:
+  - family-names: "TODO"
+    given-names: "TODO"
+# NOTE: full author list pending (Federico to provide). Software copyright holders
+# are Federico Toson and Jacopo Coccimiglio (see LICENSE).
+version: "0.1.0"
+date-released: "2026-06-22"
+license: MIT
+repository-code: "https://github.com/TODO/tratte"
+keywords:
+  - life cycle assessment
+  - space systems
+  - transport emissions
+  - ISO 14083

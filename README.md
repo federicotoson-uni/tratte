@@ -40,10 +40,13 @@ alone is 35× the reported figure.
 
 ## Install & run
 
+No third-party dependencies — Python 3.8+ standard library only.
+
 ```bash
-pip install openpyxl
 python3 run_polpo.py        # the POLPO case study + reconciliation
+python3 run_sensitivity.py  # robustness sweep
 python3 tests/test_tratte.py
+python3 -m tratte --help    # command-line interface
 ```
 
 ## API (single module, `tratte.py`)
@@ -88,10 +91,10 @@ python3 -m tratte compare --mass 152 --volume 5.9 --cond 5 \
 
 ## Status
 
-Local research prototype. The POLPO component data belongs to the POLPO / Space
-Systems Laboratory team and is **not redistributed here**; the engine
-(`tratte.py`) is data-agnostic. Public release (GitHub + Zenodo DOI) is pending
-team consent on the data and a companion software paper.
+Research software with a reproducible worked example. The POLPO component data in
+`data/` is included with the consent of the POLPO / Space Systems Laboratory team
+(supplier identities omitted — see `data/README.md`). A companion software paper
+(`paper.md`) and a Zenodo archive accompany the release.
 
 ## License
 

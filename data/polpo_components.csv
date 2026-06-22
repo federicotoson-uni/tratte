@@ -1,0 +1,27 @@
+subsystem,component,quantity,mass,dimensions,transport,itinerary
+ADCS,RW250 Reaction Wheel,4,2.7 kg,Ø180 × 81.6 mm,camion+aereo,295+865
+ADCS,Thruster — Dawn Aerospace B1,8,0.260 kg dm,108 × 79 × 40 mm,camion+treno,10+750
+ADCS,Solar Panel Deployment Sensor,2,ref to solar panels,,camion+nave,500+13129
+ADCS,Accelerometer,4,0.071 kg,Ø25.53 × 27.18 mm,camion+nave,651+11094
+ADCS,Gyroscope,4,0.454 kg,Ø88 × 45 mm,camion+nave,651+11095
+ADCS,Star Sensor Cover Mechanism,,0.600 kg,,,
+ADCS,Fine Sun Sensor — NSS,2 → maybe 6,0.005 kg,33 × 11 × 6 mm,camion+treno,4+1545
+GNSS,Clock,1,3.4 kg,217x124x117 mm,camion,230
+GNSS,Amplificatore,1,2.1 kg,175 x 110 x 113,camion+nave,1800+17132
+GNSS,Radio S Band,1,3.18 kg,229 x 127 x 127,camion+nave,220+8200
+GNSS,Antenna S Band deployable,1,1.5 kg,97 x 97 x 161,camion+nave,1400+10500
+GNSS,Radio TT&C,1,4 kg,229 x 178 x 127,camion+nave,220+8200
+GNSS,Patch antenna,2,70 g,100 x 100 x 6.5 mm,camion+treno,10+751
+GNSS,TT&C antenna,1,450 g,252 x 113.4 x 103.4,camion+nave,110+13020
+GNSS,Amplificatore TT&C,1,350 g,127 x 50.8 x 25.4,camion+nave,1800+17132
+GNSS,Diplexer Modello DPLX-SAT-X-01,1,250 g,20x20x68 mm,camion+treno,15+1670
+GNSS,Low noise amplifier,1,550 g,106 x 77 x 47,camion+nave,220+8200
+GNSS,Antenna intersat,2,7.6 kg,442 x 442 x 465.5,camion+aereo,180+1908
+GNSS,Radio Ka,2,0.17 kg,103 x 36 x 52,,
+GNSS,Diplexer intersat,2,40 g,43.2 x 20.32 x 38.1,camion+aereo,130+10092
+GNSS,Ricevitore GNSS,1,1.3 kg,240 x 120 x 70,camion+treno,5+332
+GNSS,Antenna GNSS,1,2 kg,260 x 260 x 280,camion+nave,70+9455
+PROP,B20 thruster,1,695 g,190x87x92 mm,camion+treno,10+750
+PROP,B1 thrusters,8,260 g,108x79x40 mm,camion+treno,10+750
+EPS,Stellar Bat,1,17 kg,434 x 400 x 114mm,camion+treno,10+750
+EPS,Sparkwing solar Array,4,3.3 kg,750 x 965 mm,camion+aereo,80+1031
