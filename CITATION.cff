@@ -16,8 +16,8 @@ authors:
     affiliation: "University of Padova"
 # NOTE: Maddalon and Franchini are credited in the paper acknowledgements for
 # contributing to the tool's conception.
-version: "1.0.1"
-date-released: "2026-06-22"
+version: "1.1.0"
+date-released: "2026-07-14"
 doi: "10.5281/zenodo.20794737"
 license: MIT
 repository-code: "https://github.com/federicotoson-uni/tratte"
