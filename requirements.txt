@@ -3,3 +3,7 @@
 # openpyxl is needed ONLY to regenerate data/polpo_components.csv from the source
 # team workbook (see data/README.md); it is not required to run the engine, the
 # CLI, the tests, or the POLPO example.
+#
+# searoute is needed ONLY to regenerate routing/sea_routes.csv (see
+# routing/gen_sea_routes.py); the routing layer reads that static CSV with the
+# standard library alone.
