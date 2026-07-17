@@ -71,29 +71,31 @@ python3 run_italy_demo.py
 
 ## Cosa NON e' validato — il lavoro aperto
 
-### 1. Distanze marittime (bloccante)
+### 1. Distanze marittime — RISOLTO in v1.1.0
 
-**Le tratte via mare sono geometricamente sbagliate.** `haversine` fra due porti e' una
-retta che attraversa la terraferma: Cagliari->Trieste in linea d'aria taglia la penisola,
-mentre la rotta vera gira attorno allo stivale.
+Era il blocco: `haversine` fra due porti e' una retta che attraversa la terraferma
+(Cagliari->Trieste in linea d'aria taglia la penisola; la rotta vera gira attorno allo
+stivale). Approssimare con waypoint e' stato provato e scartato: non e' un problema di
+geometria, e' un problema di dati.
 
-Approssimare con waypoint intermedi e' stato **provato e scartato**: non e' un problema
-di geometria, e' un problema di dati.
+**Ora `sea_routes.csv` e' popolato** (105/120 coppie) da `gen_sea_routes.py`, che calcola
+la rotta marittima reale attorno alla terraferma sulla rete open **MARNET** via il
+pacchetto `searoute` (port Python del SeaRoute di Eurostat; Apache-2.0, offline, nessuna
+API — da non confondere con l'API commerciale omonima `searoutes.com`, a pagamento). E' un
+**dev-tool** come openpyxl: il runtime resta stdlib-only e legge solo il CSV statico.
 
-Impalcatura gia' pronta in `sea_routes.py`:
+Caveat dichiarato nel generatore: MARNET e' una griglia **grossolana** -> distanza da
+"visualizzazione", non da navigazione. Qualche porto aggancia male al nodo di rete:
+**Savona e' esclusa** (usciva Genova-Savona ~280 km per due porti a 40 km) e ricade sulla
+stima haversine dichiarata. Le tratte lunghe che attraversano terra — le uniche che
+haversine sbagliava di brutto — sono giuste. Adeguato per la LCA come ordine di grandezza;
+per precisione vera servono tavole porto-porto pubblicate (NGA Pub 151) o un'API AIS.
+
+Impalcatura del fallback (invariata) in `sea_routes.py`:
 - `sea_distance(a, b, ...)` -> `(km, source)`;
-- `source="table"` se la coppia e' in `sea_routes.csv` (distanza reale);
+- `source="table"` se la coppia e' in `sea_routes.csv` (distanza reale searoute);
 - `source="estimate"` se non c'e' -> ripiega su haversine **e lo dichiara**;
 - `coverage()` dice quante coppie mancano.
-
-**Da fare: popolare `sea_routes.csv`.** Oggi e' vuoto, quindi ogni tratta mare e' una
-stima marcata `estimate` — il motore gira, ma il mare e' sbagliato e lo dice. Non serve
-coprire tutte le 120 coppie: bastano le rotte realmente battute fra i grandi scali. La
-tabella e' **simmetrica** (una riga per coppia, letta nei due versi).
-
-Fonte: tavole di distanze porto-porto pubblicate (es. SeaRates o distanze nautiche
-standard). Il *calcolo* ha bisogno solo del numero; i waypoint per *disegnare* la rotta
-sulla mappa sono un'esigenza separata e successiva.
 
 ### 2. Ultimo miglio
 

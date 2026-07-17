@@ -11,9 +11,23 @@ distance used in freight-transport emission accounting.
 DEV TOOL ONLY: `searoute` is NOT a runtime dependency of TRATTE. Exactly like
 openpyxl for the POLPO workbook (see requirements.txt), it is needed only to
 regenerate this one CSV; the engine reads the static table with the standard
-library alone. searoute snaps ports to a marine-network node, so short
-open-water hops can be off by a few percent; the long, land-crossing routes it
-gets right, which is the whole point.
+library alone.
+
+PROVENANCE: searoute v1.6.0 (Gent Halili, Apache-2.0) -- a Python port of
+Eurostat's SeaRoute (J. Gaffuri). It routes on MARNET, an open marine network
+(Oak Ridge National Labs Global Shipping Lane Network, 2000, with AIS-enriched
+European coasts) bundled with the package and shortest-path'd offline: no API,
+no key. This is NOT the commercial "Searoutes" API (searoutes.com, AIS-based,
+paid) -- same name, unrelated project and data.
+
+CAVEAT: the bundled MARNET is a COARSE grid, so these are visualization-grade
+distances, not navigation-precise. Ports snap to the nearest grid node, so short
+open-water hops can be off by a few percent and a few ports snap to an offshore
+node (Savona, excluded below). The long, land-crossing detours -- the only ones
+haversine got badly wrong -- it gets right, which is the point. Good enough for
+order-of-magnitude LCA tonne-km (the alternative is a straight line through
+land); for real precision use published port-to-port tables (NGA Pub 151) or an
+AIS routing API.
 
 Run (in an env with searoute installed):
     pip install searoute
